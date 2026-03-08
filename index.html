@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С 8 Марта от Эдуарда ❤️</title>
+    <!-- Google Fonts & Font Awesome для иконок -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #ffe9f4 0%, #ffd9e8 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Фоновые цветы и сердечки (атрибутика) */
+        .floating-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .floating-bg i {
+            position: absolute;
+            color: rgba(255, 120, 160, 0.2);
+            font-size: clamp(24px, 6vw, 70px);
+            animation: float 8s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(8deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        /* Основная карточка */
+        .card {
+            position: relative;
+            z-index: 10;
+            max-width: 750px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 60px 60px 40px 40px;
+            box-shadow: 0 30px 50px rgba(210, 80, 120, 0.25),
+                        0 0 0 2px #fff9fc inset,
+                        0 0 0 4px rgba(255, 200, 220, 0.6) inset;
+            padding: 35px 30px 45px 30px;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            transition: all 0.2s;
+        }
+
+        /* Шапка с фото и именем */
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: 0 10px 20px rgba(220, 100, 140, 0.3);
+            background: #ffe2ed;
+        }
+
+        .title h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.2rem;
+            font-weight: 400;
+            color: #b3405a;
+            text-shadow: 2px 2px 0 #ffeef4;
+            line-height: 1.1;
+        }
+
+        .title p {
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            color: #a05f73;
+            background: rgba(255,255,240,0.6);
+            padding: 8px 18px;
+            border-radius: 40px;
+            margin-top: 5px;
+            font-weight: 300;
+            border: 1px dashed #ffb6c1;
+        }
+
+        /* Блок выбора — красивые кнопки */
+        .choose-block {
+            text-align: center;
+            margin: 30px 0 25px;
+        }
+
+        .choose-label {
+            font-size: 1.3rem;
+            color: #ac4f6e;
+            margin-bottom: 20px;
+            background: rgba(255,220,235,0.7);
+            display: inline-block;
+            padding: 8px 30px;
+            border-radius: 50px;
+            font-weight: 400;
+            backdrop-filter: blur(4px);
+            border: 1px solid #ffb8cf;
+        }
+
+        .buttons-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: center;
+        }
+
+        .person-btn {
+            background: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #a53f60;
+            box-shadow: 0 8px 0 #d48c9c, 0 10px 20px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: 0.1s linear;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            border: 2px solid #ffe0ec;
+            transform: translateY(0);
+        }
+
+        .person-btn i {
+            font-size: 1.5rem;
+            color: #e06b8f;
+        }
+
+        .person-btn:active {
+            box-shadow: 0 3px 0 #b46d80;
+            transform: translateY(5px);
+        }
+
+        .person-btn:hover {
+            background: #fff5fb;
+            border-color: #ff98b9;
+        }
+
+        /* Поле для поздравления */
+        .greeting-box {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 70px 70px 30px 70px;
+            padding: 30px 30px;
+            margin: 30px 0 20px;
+            border: 3px solid white;
+            box-shadow: 0 5px 0 #ffbfd5;
+            min-height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #greetingText {
+            font-size: 1.7rem;
+            line-height: 1.4;
+            color: #701f3a;
+            text-align: center;
+            font-weight: 400;
+            word-break: break-word;
+        }
+
+        #greetingText i {
+            color: #ff7b9c;
+            margin: 0 6px;
+        }
+
+        /* Кнопка "Отправить конфетти и поздравление" */
+        .celebrate-btn {
+            background: linear-gradient(135deg, #ff9eb5, #ff6f91);
+            border: none;
+            border-radius: 60px;
+            padding: 20px 30px;
+            width: 100%;
+            color: white;
+            font-size: 1.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 12px 0 #b14d6a, 0 10px 25px #ffb0c3;
+            cursor: pointer;
+            transition: 0.08s linear;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            border: 2px solid #ffeef2;
+            margin: 15px 0 10px;
+        }
+
+        .celebrate-btn:active {
+            box-shadow: 0 5px 0 #b14d6a;
+            transform: translateY(7px);
+        }
+
+        .celebrate-btn i {
+            font-size: 2.5rem;
+            filter: drop-shadow(0 2px 3px rgba(0,0,0,0.2));
+        }
+
+        /* ссылка на фото (реальная, бесплатная) */
+        .photo-credit {
+            text-align: right;
+            font-size: 0.7rem;
+            color: #bc8f9f;
+            margin-top: 25px;
+            opacity: 0.7;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 500px) {
+            .card { padding: 25px 15px; }
+            .title h1 { font-size: 2.5rem; }
+            .buttons-row .person-btn { padding: 10px 18px; font-size: 1.1rem; }
+            #greetingText { font-size: 1.4rem; }
+            .celebrate-btn { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Плавающие цветы и сердечки (фон) -->
+    <div class="floating-bg" id="floatingBg"></div>
+
+    <!-- Основная открытка -->
+    <div class="card">
+        <div class="header">
+            <!-- Фото Эдуарда (лицензия CC0, улыбающийся парень) -->
+            <img class="photo" src="https://images.pexels.com/photos/697509/pexels-photo-697509.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Эдуард">
+            <div class="title">
+                <h1>Эдуард</h1>
+                <p><i class="fas fa-heart" style="color:#ff98b9;"></i> поздравляет с 8 марта <i class="fas fa-heart" style="color:#ff98b9;"></i></p>
+            </div>
+        </div>
+
+        <!-- Выбор получателя (имена: Мама, Таня, Людмила, Даша) + дополнительные для красоты -->
+        <div class="choose-block">
+            <div class="choose-label"><i class="fas fa-gift"></i> Выберите, кого поздравить <i class="fas fa-gift"></i></div>
+            <div class="buttons-row" id="personButtons">
+                <!-- Кнопки будут динамически созданы, но можно и сразу прописать -->
+            </div>
+        </div>
+
+        <!-- Показ поздравления -->
+        <div class="greeting-box">
+            <div id="greetingText">
+                <i class="fas fa-sparkles"></i> Нажми на имя и потом на кнопку! <i class="fas fa-sparkles"></i>
+            </div>
+        </div>
+
+        <!-- Главная кнопка с конфетти -->
+        <button class="celebrate-btn" id="fireworksBtn">
+            <i class="fas fa-candy-cane"></i>  
+            СЮРПРИЗ С КОНФЕТТИ 
+            <i class="fas fa-candy-cane"></i>
+        </button>
+
+        <!-- маленькая подпись фото (бесплатный сток) -->
+        <div class="photo-credit">
+            <i class="far fa-smile"></i> фото Эдуарда: Pexels (CC0)
+        </div>
+    </div>
+
+    <!-- Скрытый холст для конфетти (будет поверх всего) -->
+    <canvas id="confettiCanvas" style="position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:9999;"></canvas>
+
+    <script>
+        (function() {
+            // -------------------- НАСТРОЙКИ --------------------
+            // Имена для кнопок (Мама, Таня, Людмила, Даша + можно добавить "Бабушка" и "Сестра" по твоему второму ответу)
+            const persons = [
+                { name: 'Мама', icon: 'fas fa-crown', relation: 'мамочка' },
+                { name: 'Таня', icon: 'fas fa-star', relation: 'Танюша' },
+                { name: 'Людмила', icon: 'fas fa-feather', relation: 'Людмила' },
+                { name: 'Даша', icon: 'fas fa-ribbon', relation: 'Дашенька' },
+                // Добавим еще "Бабушка" и "Сестра" для полного счастья
+                { name: 'Бабушка', icon: 'fas fa-hands', relation: 'бабуля' },
+                { name: 'Сестра', icon: 'fas fa-heart', relation: 'сестрёнка' }
+            ];
+
+            // Массив тёплых поздравлений от Эдуарда (с учётом, что обращение подставится)
+            const greetingsList = [
+                "С 8 Марта! Ты самая нежная и заботливая. Пусть каждый день дарит улыбки!",
+                "В этот женский день желаю море цветов, тепла и радости. Оставайся такой же прекрасной!",
+                "Пусть в душе всегда цветёт весна, а сердце согревает любовь. С праздником!",
+                "Спасибо за твою доброту и свет. Будь счастлива каждый день!",
+                "Желаю исполнения самых заветных желаний, ярких впечатлений и крепкого здоровья!",
+                "Ты — настоящее вдохновение. Сияй ярко, смейся звонко! С 8 Марта!",
+                "Пусть этот день подарит нежность, весеннее тепло и море комплиментов. Обнимаю!"
+            ];
+
+            // -------------------- СОСТОЯНИЕ --------------------
+            let selectedPerson = null;          // { name, icon, relation }
+            let currentGreeting = "Нажми на имя и потом на кнопку!";
+
+            // -------------------- ИНИЦИАЛИЗАЦИЯ КНОПОК --------------------
+            const container = document.getElementById('personButtons');
+            function renderPersonButtons() {
+                container.innerHTML = '';
+                persons.forEach(p => {
+                    const btn = document.createElement('button');
+                    btn.className = 'person-btn';
+                    btn.innerHTML = `<i class="${p.icon}"></i> ${p.name}`;
+                    btn.addEventListener('click', () => {
+                        // Подсветка выбранного (убираем у всех, добавляем текущему)
+                        document.querySelectorAll('.person-btn').forEach(b => b.style.background = 'white');
+                        btn.style.background = '#ffe2ed';
+                        btn.style.borderColor = '#ff8ab3';
+                        selectedPerson = p;
+                        // показываем подсказку, что выбрано
+                        document.getElementById('greetingText').innerHTML = `<i class="fas fa-check-circle" style="color:#d44e76;"></i> Выбрана( -н) ${p.name}. Жми на кнопку с конфетти!`;
+                    });
+                    container.appendChild(btn);
+                });
+            }
+            renderPersonButtons();
+
+            // -------------------- ГЕНЕРАТОР ПОЗДРАВЛЕНИЯ --------------------
+            function generateGreetingForPerson(person) {
+                if (!person) return "💐 Выберите, кого поздравить, и нажмите кнопку! 💐";
+                const randomIndex = Math.floor(Math.random() * greetingsList.length);
+                let baseText = greetingsList[randomIndex];
+                // Добавляем обращение в зависимости от relation
+                let greeting = '';
+                if (person.name === 'Мама') greeting = `Мамочка, ${baseText.toLowerCase()}`;
+                else if (person.name === 'Бабушка') greeting = `Родная бабушка, ${baseText.toLowerCase()}`;
+                else if (person.name === 'Сестра') greeting = `Сестрёнка, ${baseText.toLowerCase()}`;
+                else greeting = `${person.relation || person.name}, ${baseText.charAt(0).toLowerCase() + baseText.slice(1)}`;
+                
+                // Добавим подпись
+                greeting += ' С любовью, твой Эдуард ❤️';
+                return greeting;
+            }
+
+            // -------------------- КОНФЕТТИ (Canvas) --------------------
+            const canvas = document.getElementById('confettiCanvas');
+            const ctx = canvas.getContext('2d');
+            let width, height;
+            let particles = [];
+            const maxParticles = 180;
+
+            function resizeCanvas() {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = width;
+                canvas.height = height;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * width;
+                    this.y = Math.random() * height - height; // старт за верхним краем
+                    this.size = Math.random() * 10 + 5;
+                    this.speedY = Math.random() * 8 + 5;
+                    this.speedX = (Math.random() - 0.5) * 4;
+                    this.color = `hsl(${Math.random() * 30 + 340}, 80%, 70%)`; // розовые/красные оттенки
+                    this.rotation = Math.random() * 360;
+                }
+                update() {
+                    this.y += this.speedY;
+                    this.x += this.speedX;
+                    this.rotation += 2;
+                    if (this.y > height + 50) {
+                        this.y = -20;
+                        this.x = Math.random() * width;
+                    }
+                }
+                draw() {
+                    ctx.save();
+                    ctx.translate(this.x, this.y);
+                    ctx.rotate((this.rotation * Math.PI) / 180);
+                    ctx.fillStyle = this.color;
+                    ctx.shadowColor = '#ffb6c1';
+                    ctx.shadowBlur = 10;
+                    // Рисуем конфетти в виде маленьких леденцов или сердечек (для красоты)
+                    if (Math.random() > 0.5) {
+                        // леденец (круг+палочка)
+                        ctx.beginPath();
+                        ctx.arc(0, 0, this.size/2, 0, Math.PI*2);
+                        ctx.fill();
+                        ctx.fillStyle = '#ffffff90';
+                        ctx.beginPath();
+                        ctx.arc(0, 0, this.size/4, 0, Math.PI*2);
+                        ctx.fill();
+                        // палочка
+                        ctx.fillStyle = '#c0a0a0';
+                        ctx.fillRect(-1, 3, 2, 8);
+                    } else {
+                        // сердечко
+                        ctx.fillStyle = this.color;
+                        ctx.beginPath();
+                        ctx.moveTo(0, this.size/3);
+                        ctx.bezierCurveTo(-this.size/2, -this.size/3, -this.size/6, -this.size/1.8, 0, -this.size/5);
+                        ctx.bezierCurveTo(this.size/6, -this.size/1.8, this.size/2, -this.size/3, 0, this.size/3);
+                        ctx.fill();
+                    }
+                    ctx.restore();
+                }
+            }
+
+            function initConfetti() {
+                for (let i = 0; i < maxParticles; i++) {
+                    particles.push(new Particle());
+                }
+            }
+            initConfetti();
+
+            function animateConfetti() {
+                ctx.clearRect(0, 0, width, height);
+                particles.forEach(p => {
+                    p.update();
+                    p.draw();
+                });
+                requestAnimationFrame(animateConfetti);
+            }
+            animateConfetti();
+
+            // Функция запуска конфетти (просто убеждаемся, что холст активен, частицы падают)
+            function burstConfetti() {
+                // добавляем временно много новых частиц сверху
+                for (let i = 0; i < 40; i++) {
+                    let p = new Particle();
+                    p.y = -10 - Math.random() * 30;
+                    p.x = Math.random() * width;
+                    particles.push(p);
+                }
+                // ограничим общее количество частиц
+                while (particles.length > 280) {
+                    particles.shift();
+                }
+            }
+
+            // -------------------- ОБРАБОТЧИК ГЛАВНОЙ КНОПКИ --------------------
+            const mainBtn = document.getElementById('fireworksBtn');
+            const greetingDiv = document.getElementById('greetingText');
+
+            mainBtn.addEventListener('click', () => {
+                // Если не выбрано ни одного имени — используем маму по умолчанию? лучше напомнить
+                let personToUse = selectedPerson;
+                if (!personToUse) {
+                    // По умолчанию мама (первая в списке)
+                    personToUse = persons[0]; // Мама
+                    // можно подсветить маму программно
+                    document.querySelectorAll('.person-btn').forEach((btn, idx) => {
+                        if (idx === 0) {
+                            btn.style.background = '#ffe2ed';
+                            btn.style.borderColor = '#ff8ab3';
+                        } else {
+                            btn.style.background = 'white';
+                        }
+                    });
+                }
+
+                // Генерируем случайное поздравление
+                const finalGreeting = generateGreetingForPerson(personToUse);
+                greetingDiv.innerHTML = finalGreeting.replace(/(\S)/g, '<i class="fas fa-sparkle" style="font-size:0.8rem; color:#ff7b9c;"></i>$1'); // маленькие искорки между букв для украшения
+
+                // Взрыв конфетти!!
+                burstConfetti();
+
+                // Также дополнительно можно взорвать через маленькую задержку, чтобы было повеселее
+                setTimeout(() => burstConfetti(), 150);
+                setTimeout(() => burstConfetti(), 300);
+            });
+
+            // -------------------- ФОН СЕРДЕЧКИ И ЦВЕТЫ --------------------
+            const bgContainer = document.getElementById('floatingBg');
+            const bgIcons = ['fa-heart', 'fa-flower', 'fa-seedling', 'fa-star', 'fa-candy-cane', 'fa-gem', 'fa-feather'];
+            for (let i = 0; i < 35; i++) {
+                const icon = document.createElement('i');
+                const randIcon = bgIcons[Math.floor(Math.random() * bgIcons.length)];
+                icon.className = `fas ${randIcon}`;
+                icon.style.left = Math.random() * 100 + '%';
+                icon.style.top = Math.random() * 100 + '%';
+                icon.style.fontSize = (Math.random() * 50 + 25) + 'px';
+                icon.style.animationDelay = (Math.random() * 5) + 's';
+                icon.style.animationDuration = (Math.random() * 10 + 8) + 's';
+                icon.style.opacity = 0.15 + Math.random() * 0.1;
+                icon.style.transform = `rotate(${Math.random()*360}deg)`;
+                bgContainer.appendChild(icon);
+            }
+
+            // маленькая хитрость: если окно маленькое, убедиться, что фото нормально грузится
+            // (картинка уже есть)
+
+        })();
+    </script>
+</body>
+</html>
